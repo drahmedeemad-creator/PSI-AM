@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PSI-AM – Plastic Sustainability Index for Analytical Methods</title>
+<style>
+:root{--pink:#d63384;--pink-d:#a3195b;--pink-l:#fde4ef;--ink:#2b2b2b;--mut:#6b6b6b;--line:#e8d3dd;--bg:#fffafc}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.45}
+header{background:linear-gradient(120deg,#a3195b,#d63384 60%,#f08bb8);color:#fff;padding:22px 20px}
+header h1{margin:0;font-size:26px}
+header p{margin:6px 0 0;opacity:.95;max-width:900px}
+main{max-width:1180px;margin:0 auto;padding:18px}
+section{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:16px}
+h2{margin:0 0 10px;font-size:19px;color:var(--pink-d)}
+h3{margin:14px 0 6px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+label{font-size:13px;color:var(--mut);display:block;margin-bottom:3px}
+input[type=text],input[type=number],select{width:100%;padding:7px 8px;border:1px solid #d9c3cf;border-radius:7px;font-size:14px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{border-bottom:1px solid var(--line);padding:6px 5px;text-align:left;vertical-align:middle}
+th{background:var(--pink-l);font-weight:600}
+td input[type=number]{width:90px}
+td select{min-width:150px}
+.btn{background:var(--pink);color:#fff;border:0;border-radius:8px;padding:8px 13px;font-size:14px;cursor:pointer;margin:4px 6px 4px 0}
+.btn.s{background:#fff;color:var(--pink-d);border:1px solid var(--pink)}
+.btn:hover{filter:brightness(.95)}
+.x{background:none;border:0;color:#b00;font-size:18px;cursor:pointer}
+.note{font-size:12.5px;color:var(--mut)}
+.q{border-top:1px dashed var(--line);padding:10px 0}
+.q:first-of-type{border-top:0}
+.q .t{font-weight:600;margin-bottom:4px}
+.opt{display:block;margin:3px 0;font-size:14px;cursor:pointer}
+.opt input{margin-right:6px}
+.chk{display:inline-flex;gap:6px;align-items:center;margin:3px 14px 3px 0;font-size:14px}
+.crit5{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:6px}
+.c5{border:1px solid var(--line);border-left:5px solid var(--pink);border-radius:10px;padding:9px 11px;background:#fff}
+.c5 .h{font-size:12.5px;color:var(--mut)}
+.c5 .n{font-weight:600;font-size:14px;margin:2px 0}
+.c5 .v{font-size:13px}
+.c5 .sc{float:right;font-size:20px;font-weight:700;color:var(--pink-d)}
+.c5 .r{font-size:11.5px;color:var(--mut);margin-top:4px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:8px 0 4px}
+.kpi{background:var(--pink-l);border-radius:10px;padding:10px}
+.kpi b{display:block;font-size:22px;color:var(--pink-d)}
+.kpi span{font-size:12.5px;color:var(--mut)}
+.res{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
+.res svg{max-width:420px;width:100%;height:auto}
+.badge{display:inline-block;padding:3px 9px;border-radius:12px;font-size:12.5px;color:#fff}
+.src{font-size:11.5px;color:var(--mut)}
+.refs li{font-size:13px;margin-bottom:4px;word-break:break-word}
+footer{text-align:center;font-size:12.5px;color:var(--mut);padding:10px 0 30px}
+@media print{.noprint{display:none}body{background:#fff}section{break-inside:avoid}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}main{max-width:none;padding:0}#inv{font-size:10px}#inv select,#inv input{font-size:10px;padding:2px;min-width:0}#inv td select{min-width:0;max-width:150px}#inv td input[type=number]{width:55px}.src{font-size:9px}.scrollhint{display:none!important}}
+.scrollhint{display:none;font-size:12px;color:var(--mut);margin:4px 0}
+@media (max-width:820px){.scrollhint{display:block}}
+</style>
+</head>
+<body>
+<header>
+<h1>PSI-AM – Plastic Sustainability Index for Analytical Methods</h1>
+<p>A free tool to assess how an analytical method uses plastic: how much single-use plastic it consumes per reportable result, whether that plastic is reused or can be recycled, and whether it carries risks for the waste stream and the sample. Ten criteria in three dimensions, 0–100 points.</p>
+</header>
+<main>
+
+<section>
+<h2>Step 1 – Method</h2>
+<div class="grid">
+<div><label for="mname">Method name / reference</label><input id="mname" type="text" placeholder="e.g. HPLC-UV of drug X in plasma"></div>
+<div><label for="nbatch">Reportable samples per batch</label><input id="nbatch" type="number" min="1" step="1" value="10"></div>
+</div>
+<p class="note">Enter every plastic item used for one batch, including calibration standards, QC samples and blanks. PSI-AM divides the batch total by the number of reportable samples, so shared items are allocated to each sample.</p>
+</section>
+
+<section>
+<h2>Step 2 – Plastic inventory <span style="font-weight:400;font-size:14px;color:var(--mut)">(gives criteria 1–5 automatically)</span></h2>
+<p class="note">For each item choose a <b>reference mass</b> (published or manufacturer data, listed in the References) or select <b>Weighed</b> and enter your own mass from the balance. Mark items that are washed and reused or made of glass/metal as <b>Reusable</b>; they are counted for criterion 3 but not added to the single-use mass.</p>
+<div class="note" style="background:#fff5f9;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:6px 0"><b>What to count.</b> System boundary: from the laboratory sample (or sub-sample) to the vial placed in the instrument, including calibration standards, QC samples, blanks and replicate extractions. Exclude field sampling and blood-collection devices, mobile-phase preparation and instrument parts, unless they are specific to the method. When a paper does not report them: count one pipette tip per liquid transfer (choose the tip size from the volume), and add one syringe for every syringe filter. Enter "Uses per item" for plastic items that are washed and used again (for example 10 for a tip used ten times).</div>
+<p id="warn" class="note" style="color:#b00"></p>
+<p class="note"><b>Criteria calculated from this table:</b> 1 plastic mass per sample · 2 single-use items per sample · 3 reuse · 4 recyclability of polymers · 5 recycled/bio-based content.</p>
+<p class="scrollhint">Scroll the table sideways to see all columns.</p>
+<div style="overflow-x:auto">
+<table id="inv">
+<thead><tr><th>Item</th><th>Polymer</th><th>Mass source</th><th>Mass per item (g)</th><th>Items per batch</th><th>Uses per item</th><th>Reusable</th><th>Recycled / bio-based</th><th>Mass per batch (g)</th><th></th></tr></thead>
+<tbody></tbody>
+</table>
+</div>
+<button class="btn noprint" id="addrow">+ Add item</button>
+<div class="kpis" id="kpis"></div>
+<h3 style="color:var(--pink-d)">Criteria 1–5 (calculated from the table above)</h3>
+<div class="crit5" id="auto"></div>
+</section>
+
+<section>
+<h2>Step 3 – Waste, release and packaging <span style="font-weight:400;font-size:14px;color:var(--mut)">(criteria 6–10)</span></h2>
+<p class="note">Criteria 1–5 are calculated from the inventory table in Step 2. Answer the five questions below for criteria 6–10.</p>
+<div id="questions"></div>
+</section>
+
+<section>
+<h2>Step 4 – Result</h2>
+<div class="res">
+<div id="pic"></div>
+<div style="flex:1;min-width:280px">
+<div id="summary"></div>
+<table id="crit"><thead><tr><th>#</th><th>Criterion</th><th>Basis</th><th>Score</th></tr></thead><tbody></tbody></table>
+</div>
+</div>
+<div class="noprint" style="margin-top:10px">
+<button class="btn" id="png">Download pictogram (PNG)</button>
+<button class="btn s" id="svgdl">Download pictogram (SVG)</button>
+<button class="btn s" id="save">Save answers (JSON)</button>
+<label class="btn s" style="display:inline-block">Load answers<input id="load" type="file" accept=".json" style="display:none"></label>
+<button class="btn s" onclick="window.print()">Print / PDF report</button>
+<button class="btn s" id="reset">Reset</button>
+<span id="msg" class="note" style="color:#b00"></span>
+</div>
+</section>
+
+<section>
+<h2>How the scores are calculated</h2>
+<ol style="font-size:14px;padding-left:20px">
+<li><b>Plastic mass per sample</b>: single-use mass per batch ÷ samples per batch, scored on a logarithmic scale: score = 10 − 5 × log<sub>10</sub>(g per sample), limited to 0–10 and rounded to 0.5 (1 g or less = 10; 10 g = 5; 100 g or more = 0). The benchmark of 0.5 kg per 100 samples proposed for LC–MS sample preparation in clinical and forensic analysis [1] (5 g per sample) scores 6.5. A logarithmic scale is used because published methods span more than an order of magnitude, from about 2 g to about 40 g per sample.</li>
+<li><b>Single-use items per sample</b>: same logarithmic scale, score = 10 − 5 × log<sub>10</sub>(items per sample) (1 item or less = 10; 10 items = 5; 100 items = 0). An item used several times counts as 1 ÷ uses.</li>
+<li><b>Reuse</b>: share of all item uses that are reuses (glass or metal items, and plastic items used more than once). ≥75% = 10; ≥50% = 7.5; ≥25% = 5; &gt;0% = 2.5; none = 0. Pipette tips washed with solvent have been reused for trace analysis of more than 100 contaminants [2].</li>
+<li><b>Recyclability of the polymers</b>: relative recyclability factor (it depends on local recycling infrastructure), mass-weighted, × 10, rounded to the nearest 2.5. PP and PE = 1 (autoclaved PP can be mechanically recycled [3,10]); PS and PET = 0.5 (PS deforms during autoclaving [3]); PMMA, PC, nylon and multi-material items (syringe filters, caps with septa) = 0.25; nitrile gloves (not recyclable in standard plastic streams [3]), PVC and fluoropolymers (PTFE, PVDF, FEP; within the OECD 2021 structural definition of PFAS [4]) = 0.</li>
+<li><b>Recycled or bio-based content</b>: share of single-use mass. ≥75% = 10; ≥50% = 7.5; ≥25% = 5; &gt;0% = 2.5; none = 0.</li>
+<li><b>Contamination of the plastic waste</b>, which decides whether it can be recycled. Five levels from 10 (clean or rinsed, non-hazardous) to 0 (infectious or cytotoxic waste sent to incineration). In laboratory purchasing data, clinical-waste bins and gloves were the largest plastic flows by mass [5].</li>
+<li><b>End-of-life route</b> of the plastic waste. Five levels from 10 (all plastic collected and recycled) to 0 (landfill or open dumping). If a paper does not report it, use “general waste, incineration”.</li>
+<li><b>Micro/nanoplastic release risk</b> (a relative risk score, not a measured amount): number of steps in which plastic is sonicated, abraded (scraping, bead beating, grinding), heated to ≥60 °C or microwaved, or frozen in liquid nitrogen. 0 = 10; 1 = 7.5; 2 = 5; 3 = 2.5; 4 = 0 [6–8].</li>
+<li><b>Additive leaching into the sample</b> (a relative risk score, not a measured concentration): starts at 10 and is reduced for syringe filters (the largest source of additives; nylon released about three times more than PTFE), organic solvent in contact with plastic (ethyl acetate released more than acetonitrile), prepackaged plastic salt kits (much higher background than hand-weighed salts) and technical-grade solvent stored in plastic (about 13 times the background of high-purity solvent in glass) [9].</li>
+<li><b>Packaging</b> in which the consumables are supplied (packaging mass is not counted in criterion 1). Five levels from 10 (bulk bags or refill systems) to 0 (most items individually wrapped). If not reported, use “standard boxed racks”.</li>
+</ol>
+<p style="font-size:14px">Score bands, polymer factors and penalties that are not taken from a cited study are design choices of PSI-AM.</p>
+<p style="font-size:14px">Dimensions: consumption and prevention (criteria 1–3, 30 points); material circularity (criteria 4, 5 and 10, 30 points); waste and analytical risk (criteria 6–9, 40 points). Total = sum of the ten scores (0–100). Classes (relative labels): ≥75 low plastic footprint; 50–74.9 moderate; 25–49.9 high; &lt;25 very high.</p>
+</section>
+
+<section>
+<h2>References</h2>
+<ol class="refs">
+<li>L. Noreng, Å. M. L. Øiestad, F. A. Hansen, H. Røberg-Larsen, S. R. Wilson and E. L. Øiestad, Toward sustainable clinical analysis: benchmarking plastic use in LC-MS sample preparation – exemplified by ketamine analogues in whole blood, Anal. Chem., 2026, 98, 11899–11909. https://doi.org/10.1021/acs.analchem.5c08225</li>
+<li>A. Vaughan, Y. El Hadri, J. Gurumurthy, W. Francis, M. White, E. Auyang, S. Wright, L. P. Barron and H. Rapp-Wright, Reuse of consumable pipette tips for large-scale trace analysis of contaminants of emerging concern in wastewater, RSC Sustain., 2025, 3, 5470. https://doi.org/10.1039/d5su00644a</li>
+<li>B. R. Schell, A.-K. Emmerich, A. Nazneen, M. Widenmeyer, A. Weidenkaff and N. Bruns, From waste to resource: the untapped value of the separate collection of single-use laboratory plastics to enable recycling, PLOS Sustain. Transform., 2026, 5, e0000225. https://doi.org/10.1371/journal.pstr.0000225</li>
+<li>OECD, Reconciling Terminology of the Universe of Per- and Polyfluoroalkyl Substances: Recommendations and Practical Guidance, Series on Risk Management No. 61, ENV/CBC/MONO(2021)25, OECD Publishing, Paris, 2021.</li>
+<li>D. Selin, M. Olsson, H. Alfredsson, A. Wallberg and M. Krabbe, Wasteful waste bins: estimating laboratory plastics consumption at Uppsala University between years 2020 and 2024, Uppsala University, 2026.</li>
+<li>W. Wei and S. L. Chua, Rapid detection of nanoplastic contamination in plastic labware by dynamic light scattering highlights variations in experimental precision, ACS Meas. Sci. Au, 2026, 6, 126–133. https://doi.org/10.1021/acsmeasuresciau.5c00142</li>
+<li>M. Lundqvist, J. Hua, M. T. Ekvall and T. Cedervall, On the background of plastics nanoparticles in our research, Front. Toxicol., 2026, 8, 1653106. https://doi.org/10.3389/ftox.2026.1653106</li>
+<li>K. A. Hussain et al., Assessing the release of microplastics and nanoplastics from plastic containers and reusable food pouches: implications for human health, Environ. Sci. Technol., 2023, 57, 9782–9792. https://doi.org/10.1021/acs.est.3c01942</li>
+<li>R. Capilla-Flores, R. López-Ruiz, R. Romero-González and A. Garrido Frenich, Non-phthalate plastic additives contamination from laboratory consumables: a quantitative assessment across sample preparation workflows, Anal. Chim. Acta, 2026, 1428, 346452. https://doi.org/10.1016/j.aca.2026.346452</li>
+<li>K. H. Ng, L. D. Süss, F. Hirschel, M. Müller, B. R. Schell, E. Metzsch-Zilligen, R. Pfaendner and N. Bruns, Evaluating the recyclability and restabilization of laboratory plastics consumables: impact of autoclaving and mechanical recycling on polypropylene, RSC Sustain., 2026, 4, 3345–3357. https://doi.org/10.1039/d6su00069j</li>
+<li>Reference masses: values marked [5] from ref. 5; others from manufacturer specifications (“weight of product”) of Sarstedt (order nos. 70.3040, 70.3070, 70.1187.101, 72.695.550, 72.694, 82.1582, 01.1605, 05.1081, 72.706.201, 72.692, 62.612, 62.554.001, 62.547.254, 62.553 series, 83.1826.001, 86.1171.001, 86.1254.001, 86.1687.010, 67.746, 82.1972.005), the Thermo Scientific Nalgene syringe-filter fact sheet (filter 728-2020), Fisherbrand weighing boats (15505654; 17113855 pack weight), Thermo Scientific PP vials 11925703, B. Braun Injekt 1, 2, 5 and 10 mL packs and Macherey-Nagel CHROMABOND 730160 columns (accessed December 2026). Values marked “upper bound” are pack weight ÷ pieces and include packaging.</li>
+</ol>
+</section>
+<footer>PSI-AM v1.1 (25 December 2026; formerly PAPI v1.0) · Ahmed Emad F. Abbas, Analytical Chemistry Department, Faculty of Pharmacy, October 6 University, Egypt · free to use under the MIT License · runs entirely in your browser; no data are sent anywhere.</footer>
+</main>
+
+<script>
+"use strict";
+const POLY={PP:{n:"PP",f:1},PE:{n:"PE (HDPE/LDPE)",f:1},PS:{n:"PS",f:.5},PET:{n:"PET",f:.5},PMMA:{n:"PMMA",f:.25},PC:{n:"PC",f:.25},PA:{n:"Nylon (PA)",f:.25},MULTI:{n:"Multi-material",f:.25},NBR:{n:"Nitrile rubber",f:0},PVC:{n:"PVC",f:0},FP:{n:"Fluoropolymer (PTFE/PVDF/FEP)",f:0},GLASS:{n:"Glass / metal (reusable)",f:null}};
+const REF=[
+ ["tip10","Pipette tip, 10 µL (small class)","PP",0.12,"Selin et al. [5]"],
+ ["tip200","Pipette tip, 100 µL (medium class)","PP",0.33,"Selin et al. [5]"],
+ ["tip300","Pipette tip, 300 µL","PP",0.4,"Sarstedt 70.3040"],
+ ["tip1000","Pipette tip, 1000 µL (large class)","PP",0.77,"Selin et al. [5]"],
+ ["tip1250","Pipette tip, 1250 µL (long)","PP",1.1,"Sarstedt 70.3070"],
+ ["tip10ml","Pipette tip, 10 mL","PP",12.5,"Sarstedt 70.1187.101"],
+ ["mct","Micro tube 1.5 mL, SafeSeal lid cap","PP",1.0,"Sarstedt 72.706.201"],
+ ["mcts","Micro tube 1.5 mL, screw cap assembled","PP",1.4,"Sarstedt 72.692"],
+ ["mct2","Micro tube 2 mL, SafeSeal lid cap","PP",1.1,"Sarstedt 72.695.550"],
+ ["mct2s","Micro tube 2 mL, screw cap","PP",1.6,"Sarstedt 72.694"],
+ ["t5","Small tube <10 mL (class average, 5 mL reference)","PP",2.8,"Selin et al. [5]"],
+ ["t5sc","Tube 5 mL, PP, screw cap","PP",5.0,"Sarstedt 62.612"],
+ ["t15","Tube 15 mL, PP, screw cap","PP",6.3,"Sarstedt 62.554.001"],
+ ["t15ps","Tube 15 mL, PS, screw cap","PS",8.5,"Sarstedt 62.553 series"],
+ ["t50","Tube 50 mL, PP, screw cap","PP",12.8,"Sarstedt 62.547.254"],
+ ["sf33","Syringe filter, PES membrane, standard housing","MULTI",4.2,"Sarstedt 83.1826.001"],
+ ["sf25","Syringe filter, 25 mm, light housing","MULTI",2.28,"Thermo Nalgene 728-2020"],
+ ["syr1","Syringe 1 mL, 2-piece (upper bound)","PP",3.3,"B. Braun Injekt-F pack"],
+ ["syr2","Syringe 2 mL, 2-piece (upper bound)","PP",3.5,"B. Braun Injekt 2 mL pack"],
+ ["syr5","Syringe 5 mL, 2-piece, PP barrel/PE plunger (upper bound)","PP",5.6,"B. Braun Injekt pack"],
+ ["syr10","Syringe 10 mL, 2-piece (upper bound)","PP",8.4,"B. Braun Injekt 10 mL pack"],
+ ["spe3","SPE cartridge 3 mL, PP with PE frits (upper bound)","PP",3.7,"MN 730160 pack"],
+ ["trp","Transfer pipette 3.5 mL","PE",1.5,"Sarstedt 86.1171.001"],
+ ["sero10","Serological pipette 10 mL, with tip","PS",10.4,"Sarstedt 86.1254.001"],
+ ["sero5","Serological pipette 5 mL, without tip","PS",6.4,"Sarstedt 86.1687.010"],
+ ["cuv","Semi-micro cuvette","PS",2.3,"Sarstedt 67.746"],
+ ["wb","Weighing boat, medium (85 mm)","PS",2.0,"Fisherbrand 15505654"],
+ ["wbm","Micro weighing boat (upper bound)","PS",1.1,"Fisherbrand 17113855 pack"],
+ ["vial","Autosampler vial, PP 0.3 mL (upper bound)","PP",1.2,"Thermo 11925703 pack"],
+ ["pcr96","PCR plate / microplate (class average)","PP",17.2,"Selin et al. [5]"],
+ ["mtp96","96-well micro test plate, PS, no lid","PS",34.3,"Sarstedt 82.1582"],
+ ["cul96","Cell culture plate, 6–384 wells (class average)","PS",56.8,"Selin et al. [5]"],
+ ["dw96","96-deep-well plate 2.2 mL","PP",84.8,"Sarstedt 82.1972.005"],
+ ["petri","Petri dish (class average)","PS",15.6,"Selin et al. [5]"],
+ ["blood75","Blood collection tube 7.5 mL (S-Monovette)","PP",7.6,"Sarstedt 01.1605"],
+ ["blood16","Blood collection tube 1.6 mL (S-Monovette)","PP",3.6,"Sarstedt 05.1081"],
+ ["glove","Nitrile glove, one glove (typical 5–7 g)","NBR",6.0,"Selin et al. [5]"],
+ ["other","Other item (enter mass)","PP",null,"user"]
+];
+const REFMAP=Object.fromEntries(REF.map(r=>[r[0],r]));
+const Q=[
+ {id:"c6",t:"Criterion 6 – Contamination of the plastic waste",o:[["Clean or rinsed, non-hazardous",10],["Aqueous, non-hazardous residues",7.5],["Organic solvent residues, or biological material that can be autoclaved",5],["Hazardous chemical residues (toxic, CMR), disposed as hazardous waste",2.5],["Infectious or cytotoxic material, disposed in clinical waste bins for incineration",0]]},
+ {id:"c7",t:"Criterion 7 – End-of-life route of the plastic waste",o:[["Separate collection and recycling of all plastic",10],["Most plastic recycled",7.5],["Only boxes, racks or packaging returned/recycled (e.g. tip refill systems)",5],["General waste, incineration (use if not reported)",2.5],["Landfill or open dumping",0]]},
+ {id:"c8",t:"Criterion 8 – Micro/nanoplastic release risk – steps applied to samples in plastic (tick all that apply)",multi:[["sonic","Sonication in plastic tubes or vessels"],["abr","Abrasion: scraping, bead beating, grinding or homogenising in plastic"],["heat","Heating ≥60 °C or microwave heating in plastic"],["cryo","Liquid-nitrogen or cryogenic treatment in plastic"]]},
+ {id:"c9",t:"Criterion 9 – Additive leaching into the sample (tick all that apply)",multi:[["nylon","Nylon syringe filters (−2.5)"],["oth","Other syringe filters, e.g. PTFE, PES, PVDF, RC (−1)"],["polar","Polar organic solvent (e.g. acetonitrile, methanol) held in plastic (−2.5)"],["apolar","Ethyl acetate or a less polar solvent (e.g. hexane, dichloromethane) held in plastic (−5)"],["kit","Prepackaged salt or sorbent kits in plastic (e.g. QuEChERS pouches) (−2.5)"],["store","Technical-grade solvent stored in plastic bottles (−2.5)"]]},
+ {id:"c10",t:"Criterion 10 – Packaging of the consumables",o:[["Bulk bags or refill systems for most items",10],["Reusable racks with refills",7.5],["Standard boxed racks (use if not reported)",5],["Individually wrapped (blister) items for some consumables",2.5],["Individually wrapped items for most consumables",0]]}
+];
+const PEN={nylon:2.5,oth:1,polar:2.5,apolar:5,kit:2.5,store:2.5};
+const NAMES=["Plastic mass per sample","Single-use items per sample","Reuse","Recyclability of polymers","Recycled / bio-based content","Waste contamination","End-of-life route","Micro/nanoplastic release","Additive leaching","Packaging"];
+
+const tb=document.querySelector("#inv tbody");
+function polyOpts(sel){return Object.entries(POLY).map(([k,v])=>`<option value="${k}"${k===sel?" selected":""}>${v.n}</option>`).join("")}
+function itemOpts(sel){return REF.map(r=>`<option value="${r[0]}"${r[0]===sel?" selected":""}>${r[1]}</option>`).join("")}
+function addRow(d){
+ d=Object.assign({item:"tip1000",poly:null,src:"ref",mass:null,n:10,uses:1,reuse:false,rec:false,label:""},d||{});
+ d.uses=Math.max(1,parseFloat(d.uses)||1);
+ if(!REFMAP[d.item])d.item="other";
+ if(d.poly!==null&&!POLY[d.poly])d.poly="MULTI";
+ if(d.src!=="w")d.src="ref";
+ d.n=Math.max(0,parseFloat(d.n)||0);
+ const r=REFMAP[d.item]||REFMAP.other;
+ if(d.poly===null)d.poly=r[2];
+ const tr=document.createElement("tr");
+ tr.innerHTML=`<td><select class="it">${itemOpts(d.item)}</select><input class="lab" type="text" placeholder="Describe item" style="margin-top:4px;display:${d.item==="other"?"block":"none"}" value="${esc(d.label||"")}"><div class="src"></div></td>
+ <td><select class="po">${polyOpts(d.poly)}</select></td>
+ <td><select class="sr"><option value="ref"${d.src==="ref"?" selected":""}>Reference</option><option value="w"${d.src==="w"?" selected":""}>Weighed</option></select></td>
+ <td><input class="ms" type="number" min="0" step="0.01"></td>
+ <td><input class="nn" type="number" min="0" step="1" value="${d.n}"></td>
+ <td><input class="us" type="number" min="1" step="1" value="${d.uses}" title="How many times each item is used before disposal"></td>
+ <td style="text-align:center"><input class="ru" type="checkbox"${d.reuse?" checked":""}></td>
+ <td style="text-align:center"><input class="rc" type="checkbox"${d.rec?" checked":""}></td>
+ <td class="mb">0</td><td><button class="x noprint" title="Remove">×</button></td>`;
+ tb.appendChild(tr);
+ const it=tr.querySelector(".it"),po=tr.querySelector(".po"),sr=tr.querySelector(".sr"),ms=tr.querySelector(".ms");
+ if(d.src==="w"||d.item==="other")ms.value=d.mass??"";
+ function sync(fromItem){
+  const rr=REFMAP[it.value];
+  if(fromItem){po.value=rr[2];if(it.value==="other")sr.value="w";}
+  tr.querySelector(".lab").style.display=it.value==="other"?"block":"none";
+  if(sr.value==="ref"&&rr[3]!==null){ms.value=rr[3];ms.readOnly=true;tr.querySelector(".src").textContent="Reference: "+rr[3]+" g ("+rr[4]+")";}
+  else{ms.readOnly=false;if(sr.value==="ref"&&rr[3]===null)sr.value="w";tr.querySelector(".src").textContent=sr.value==="w"?"Your weighed mass":"";}
+  calc();
+ }
+ it.addEventListener("change",()=>sync(true));
+ [po,sr].forEach(e=>e.addEventListener("change",()=>sync(false)));
+ tr.querySelectorAll("input").forEach(e=>e.addEventListener("input",calc));
+ tr.querySelector(".x").addEventListener("click",()=>{tr.remove();calc();});
+ sync(false);
+}
+function rows(){return [...tb.querySelectorAll("tr")].map(tr=>{
+ const g=s=>tr.querySelector(s);const poly=g(".po").value;
+ return {tr,item:g(".it").value,label:g(".lab").value,poly,src:g(".sr").value,mass:Math.max(0,parseFloat(g(".ms").value)||0),n:Math.max(0,parseFloat(g(".nn").value)||0),uses:Math.max(1,parseFloat(g(".us").value)||1),reuse:g(".ru").checked||poly==="GLASS",rec:g(".rc").checked};
+});}
+
+function buildQ(){
+ const box=document.getElementById("questions");
+ box.innerHTML=Q.map(q=>{
+  let h=`<div class="q"><div class="t">${q.t}</div>`;
+  if(q.o)h+=q.o.map((o,i)=>`<label class="opt"><input type="radio" name="${q.id}" value="${o[1]}"${i===(q.id==="c7"?3:q.id==="c10"?2:-1)?" checked":""}>${o[0]}</label>`).join("");
+  else h+=q.multi.map(m=>`<label class="chk"><input type="checkbox" name="${q.id}" value="${m[0]}">${m[1]}</label>`).join("<br>");
+  return h+"</div>";
+ }).join("");
+ box.querySelectorAll("input").forEach(e=>e.addEventListener("change",calc));
+}
+function step(v,cuts){for(const [lim,s] of cuts){if(v<=lim)return s}return 0}
+function logScore(v){if(v<=1)return 10;return Math.max(0,Math.round((10-5*Math.log10(v))*2)/2)}
+function snap(x){return Math.round(x/2.5)*2.5}
+function fmt(x,d=2){return (Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toString()}
+
+let last=null;
+function calc(){
+ const N=Math.max(1,parseFloat(document.getElementById("nbatch").value)||1);
+ const R=rows();let mSU=0,nSU=0,nRU=0,fW=0,recM=0;
+ R.forEach(r=>{
+  const nd=r.n/r.uses,mb=r.reuse?0:r.mass*nd;
+  r.tr.querySelector(".mb").textContent=r.reuse?"reusable":fmt(mb);
+  if(r.reuse){nRU+=r.n;return}
+  if(r.uses>1)nRU+=r.n-nd;
+  mSU+=mb;nSU+=nd;fW+=mb*(POLY[r.poly].f??0);if(r.rec)recM+=mb;
+ });
+ const hasF=R.some(r=>/^sf/.test(r.item)||/filter/i.test(r.label||"")),hasS=R.some(r=>/^syr/.test(r.item)||/syringe/i.test(r.label||""));
+ document.getElementById("warn").textContent=hasF&&!hasS?"A syringe filter is listed without a syringe. Add the syringe used to push the sample through the filter.":"";
+ const gps=mSU/N,ips=nSU/N,share=(nSU+nRU)>0?nRU/(nSU+nRU):0,fac=mSU>0?fW/mSU:0,recS=mSU>0?recM/mSU:0;
+ const s=[];
+ s[0]=logScore(gps);
+ s[1]=logScore(ips);
+ s[2]=share>=.75?10:share>=.5?7.5:share>=.25?5:share>0?2.5:0;
+ s[3]=mSU>0?snap(fac*10):10;
+ s[4]=recS>=.75?10:recS>=.5?7.5:recS>=.25?5:recS>0?2.5:0;
+ const rv=id=>{const e=document.querySelector(`input[name=${id}]:checked`);return e?parseFloat(e.value):null};
+ s[5]=rv("c6");s[6]=rv("c7");
+ const c8=document.querySelectorAll("input[name=c8]:checked").length;s[7]=[10,7.5,5,2.5,0][c8];
+ let p=0;document.querySelectorAll("input[name=c9]:checked").forEach(e=>p+=PEN[e.value]);s[8]=Math.max(0,10-p);
+ s[9]=rv("c10");
+ const basis=[fmt(gps)+" g/sample",fmt(ips,1)+" items/sample",Math.round(share*100)+"% reusable",fmt(fac,2)+" (mass-weighted)",Math.round(recS*100)+"% of mass","","",c8+" risk step(s)",p?"−"+p:"no penalty",""];
+ const ok=s.every(v=>v!==null),tot=ok?s.reduce((a,b)=>a+b,0):null;
+ last={N,gps,ips,share,fac,recS,s,tot,basis};
+ document.getElementById("kpis").innerHTML=`<div class="kpi"><b>${fmt(gps)} g</b><span>single-use plastic per sample</span></div><div class="kpi"><b>${fmt(gps*100/1000,2)} kg</b><span>per 100 samples (benchmark 0.5 kg [1])</span></div><div class="kpi"><b>${fmt(ips,1)}</b><span>single-use items per sample</span></div><div class="kpi"><b>${fmt(mSU,1)} g</b><span>single-use plastic per batch</span></div>${tot===null?"":`<div class="kpi"><b>${fmt(s[0]+s[1]+s[2],1)}/30 · ${fmt(s[3]+s[4]+s[9],1)}/30 · ${fmt(s[5]+s[6]+s[7]+s[8],1)}/40</b><span>consumption and prevention (C1–C3) · material circularity (C4, C5, C10) · waste and analytical risk (C6–C9)</span></div>`}`;
+ const RULES=["Less plastic gives a higher score: 1 g or less = 10, 10 g = 5, 100 g = 0 (every tenfold increase costs 5 points).","Fewer items give a higher score: 1 item or less = 10, 10 items = 5, 100 items = 0.","More reuse gives a higher score: 10 when 75% or more of item uses are reuses, 0 when none are.","PP and PE score highest, PS half, filters and nylon low, gloves, PVC and PTFE zero.","10 when 75% or more of the plastic mass is recycled or bio-based, 0 when none is."];
+ document.getElementById("auto").innerHTML=[0,1,2,3,4].map(i=>`<div class="c5"><span class="sc">${s[i]}<span style="font-size:12px;color:var(--mut)">/10</span></span><div class="h">Criterion ${i+1}</div><div class="n">${NAMES[i]}</div><div class="v">${basis[i]}</div><div class="r">${RULES[i]}</div></div>`).join("");
+ document.querySelector("#crit tbody").innerHTML=s.map((v,i)=>`<tr><td>${i+1}</td><td>${NAMES[i]}</td><td>${basis[i]}</td><td><b>${v===null?"–":v}</b></td></tr>`).join("");
+ const cls=tot===null?null:tot>=75?["Low plastic footprint","#e05d9b"]:tot>=50?["Moderate plastic footprint","#c2185b"]:tot>=25?["High plastic footprint","#8e1047"]:["Very high plastic footprint","#5a0a2d"];
+ document.getElementById("summary").innerHTML=tot===null?`<p class="note">Answer criterion 6 in Step 3 to see the total score.</p>`:`<p class="note" style="margin:0 0 4px">${esc(document.getElementById("mname").value)}</p><p style="font-size:30px;margin:0;color:var(--pink-d)"><b>${fmt(tot,1)}</b><span style="font-size:16px;color:var(--mut)"> / 100</span></p><p><span class="badge" style="background:${cls[1]}">${cls[0]}</span></p>`;
+ document.getElementById("pic").innerHTML=svg(s,tot,gps);
+}
+function msg(t){document.getElementById("msg").textContent=t}
+function esc(t){return String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c])}
+function shade(v){if(v===null)return "#eeeeee";const t=v/10;const a=[255,240,246],b=[163,25,91];return `rgb(${a.map((x,i)=>Math.round(x+(b[i]-x)*t)).join(",")})`}
+function svg(s,tot,gps){
+ const W=420,cx=210,cy=200,R1=78,R2=170,n=10;let out=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} 420" font-family="Arial,Helvetica,sans-serif"><rect width="${W}" height="420" fill="#ffffff"/>`;
+ for(let i=0;i<n;i++){
+  const a0=(-90+i*36+1.5)*Math.PI/180,a1=(-90+(i+1)*36-1.5)*Math.PI/180;
+  const p=(r,a)=>[cx+r*Math.cos(a),cy+r*Math.sin(a)];
+  const [x0,y0]=p(R1,a0),[x1,y1]=p(R2,a0),[x2,y2]=p(R2,a1),[x3,y3]=p(R1,a1);
+  out+=`<path d="M${x0},${y0} L${x1},${y1} A${R2},${R2} 0 0 1 ${x2},${y2} L${x3},${y3} A${R1},${R1} 0 0 0 ${x0},${y0}Z" fill="${shade(s[i])}" stroke="#a3195b" stroke-width="1"/>`;
+  const am=(-90+i*36+18)*Math.PI/180,[tx,ty]=p((R1+R2)/2,am);
+  out+=`<text x="${tx}" y="${ty-6}" text-anchor="middle" font-size="15" font-weight="bold" fill="${s[i]!==null&&s[i]>=6?"#fff":"#5a0a2d"}">${i+1}</text><text x="${tx}" y="${ty+12}" text-anchor="middle" font-size="12" fill="${s[i]!==null&&s[i]>=6?"#fff":"#5a0a2d"}">${s[i]===null?"–":s[i]}</text>`;
+ }
+ out+=`<circle cx="${cx}" cy="${cy}" r="${R1-6}" fill="#fff" stroke="#d63384" stroke-width="3"/><text x="${cx}" y="${cy-6}" text-anchor="middle" font-size="30" font-weight="bold" fill="#a3195b">${tot===null?"–":fmt(tot,1)}</text><text x="${cx}" y="${cy+14}" text-anchor="middle" font-size="11" fill="#6b6b6b">PSI-AM score</text><text x="${cx}" y="${cy+32}" text-anchor="middle" font-size="12" fill="#a3195b">${fmt(gps,2)} g/sample</text>`;
+ out+=`<text x="${cx}" y="392" text-anchor="middle" font-size="13" fill="#a3195b" font-weight="bold">PSI-AM – Plastic Sustainability Index</text><text x="${cx}" y="410" text-anchor="middle" font-size="10.5" fill="#6b6b6b">Darker segment = better score (0–10 each)</text></svg>`;
+ return out;
+}
+function state(){return {v:1,name:document.getElementById("mname").value,N:document.getElementById("nbatch").value,rows:rows().map(r=>({item:r.item,label:r.label,poly:r.poly,src:r.src,mass:r.mass,n:r.n,uses:r.uses,reuse:r.tr.querySelector(".ru").checked,rec:r.rec})),q:Object.fromEntries(Q.map(q=>[q.id,q.o?(document.querySelector(`input[name=${q.id}]:checked`)||{}).value??null:[...document.querySelectorAll(`input[name=${q.id}]:checked`)].map(e=>e.value)]))}}
+function restore(st){
+ document.getElementById("mname").value=st.name||"";document.getElementById("nbatch").value=st.N||10;
+ tb.innerHTML="";(st.rows||[]).forEach(r=>addRow(r));buildQ();
+ Q.forEach(q=>{const v=st.q?.[q.id];if(v==null)return;
+  if(q.o){const e=document.querySelector(`input[name=${q.id}][value="${v}"]`);if(e)e.checked=true}
+  else v.forEach(x=>{const e=document.querySelector(`input[name=${q.id}][value="${x}"]`);if(e)e.checked=true})});
+ calc();
+}
+function anchorDl(name,blob){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+async function dl(name,blob){
+ anchorDl(name,blob);
+}
+document.getElementById("addrow").onclick=()=>addRow({});
+document.getElementById("nbatch").addEventListener("input",calc);
+document.getElementById("mname").addEventListener("input",calc);
+document.getElementById("save").onclick=()=>dl("PSI-AM_answers.json",new Blob([JSON.stringify(state(),null,1)],{type:"application/json"}));
+document.getElementById("load").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{restore(JSON.parse(t));msg("")}catch(err){msg("This file could not be read.")}});e.target.value=""};
+document.getElementById("svgdl").onclick=()=>dl("PSI-AM_pictogram.svg",new Blob([svg(last.s,last.tot,last.gps)],{type:"image/svg+xml"}));
+document.getElementById("png").onclick=()=>{const img=new Image();img.onload=()=>{const c=document.createElement("canvas");c.width=1260;c.height=1260;const x=c.getContext("2d");x.drawImage(img,0,0,1260,1260);c.toBlob(b=>dl("PSI-AM_pictogram.png",b))};img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg(last.s,last.tot,last.gps))};
+let armed=0;document.getElementById("reset").onclick=e=>{const b=e.currentTarget;if(armed){armed=0;b.textContent="Reset";init();return}armed=1;b.textContent="Click again to clear all";setTimeout(()=>{armed=0;b.textContent="Reset"},4000)};
+function init(){document.getElementById("mname").value="";document.getElementById("nbatch").value=10;tb.innerHTML="";buildQ();addRow({item:"tip1000",n:20});addRow({item:"mct",n:10});addRow({item:"vial",n:10});calc()}
+init();
+window.PSIAM=window.PAPI={state,restore,calc:()=>{calc();return last}};
+</script>
+</body>
+</html>

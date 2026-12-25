@@ -1,0 +1,38 @@
+code,item,polymer,mass_g,source
+tip10,"Pipette tip, 10 µL (small class)",PP,0.12,"Selin et al. (Selin et al., 2026)"
+tip200,"Pipette tip, 100 µL (medium class)",PP,0.33,"Selin et al. (Selin et al., 2026)"
+tip300,"Pipette tip, 300 µL",PP,0.4,Sarstedt 70.3040
+tip1000,"Pipette tip, 1000 µL (large class)",PP,0.77,"Selin et al. (Selin et al., 2026)"
+tip1250,"Pipette tip, 1250 µL (long)",PP,1.1,Sarstedt 70.3070
+tip10ml,"Pipette tip, 10 mL",PP,12.5,Sarstedt 70.1187.101
+mct,"Micro tube 1.5 mL, SafeSeal lid cap",PP,1.0,Sarstedt 72.706.201
+mcts,"Micro tube 1.5 mL, screw cap assembled",PP,1.4,Sarstedt 72.692
+mct2,"Micro tube 2 mL, SafeSeal lid cap",PP,1.1,Sarstedt 72.695.550
+mct2s,"Micro tube 2 mL, screw cap",PP,1.6,Sarstedt 72.694
+t5,"Small tube <10 mL (class average, 5 mL reference)",PP,2.8,"Selin et al. (Selin et al., 2026)"
+t5sc,"Tube 5 mL, PP, screw cap",PP,5.0,Sarstedt 62.612
+t15,"Tube 15 mL, PP, screw cap",PP,6.3,Sarstedt 62.554.001
+t15ps,"Tube 15 mL, PS, screw cap",PS,8.5,Sarstedt 62.553 series
+t50,"Tube 50 mL, PP, screw cap",PP,12.8,Sarstedt 62.547.254
+sf33,"Syringe filter, PES membrane, standard housing",MULTI,4.2,Sarstedt 83.1826.001
+sf25,"Syringe filter, 25 mm, light housing",MULTI,2.28,Thermo Nalgene 728-2020
+syr1,"Syringe 1 mL, 2-piece (upper bound)",PP,3.3,B. Braun Injekt-F pack
+syr2,"Syringe 2 mL, 2-piece (upper bound)",PP,3.5,B. Braun Injekt 2 mL pack
+syr5,"Syringe 5 mL, 2-piece, PP barrel/PE plunger (upper bound)",PP,5.6,B. Braun Injekt pack
+syr10,"Syringe 10 mL, 2-piece (upper bound)",PP,8.4,B. Braun Injekt 10 mL pack
+spe3,"SPE cartridge 3 mL, PP with PE frits (upper bound)",PP,3.7,MN 730160 pack
+trp,Transfer pipette 3.5 mL,PE,1.5,Sarstedt 86.1171.001
+sero10,"Serological pipette 10 mL, with tip",PS,10.4,Sarstedt 86.1254.001
+sero5,"Serological pipette 5 mL, without tip",PS,6.4,Sarstedt 86.1687.010
+cuv,Semi-micro cuvette,PS,2.3,Sarstedt 67.746
+wb,"Weighing boat, medium (85 mm)",PS,2.0,Fisherbrand 15505654
+wbm,Micro weighing boat (upper bound),PS,1.1,Fisherbrand 17113855 pack
+vial,"Autosampler vial, PP 0.3 mL (upper bound)",PP,1.2,Thermo 11925703 pack
+pcr96,PCR plate / microplate (class average),PP,17.2,"Selin et al. (Selin et al., 2026)"
+mtp96,"96-well micro test plate, PS, no lid",PS,34.3,Sarstedt 82.1582
+cul96,"Cell culture plate, 6–384 wells (class average)",PS,56.8,"Selin et al. (Selin et al., 2026)"
+dw96,96-deep-well plate 2.2 mL,PP,84.8,Sarstedt 82.1972.005
+petri,Petri dish (class average),PS,15.6,"Selin et al. (Selin et al., 2026)"
+blood75,Blood collection tube 7.5 mL (S-Monovette),PP,7.6,Sarstedt 01.1605
+blood16,Blood collection tube 1.6 mL (S-Monovette),PP,3.6,Sarstedt 05.1081
+glove,"Nitrile glove, one glove (typical 5–7 g)",NBR,6.0,"Selin et al. (Selin et al., 2026)"
