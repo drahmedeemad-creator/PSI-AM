@@ -1,0 +1,58 @@
+{
+ "name": "M1 – QuEChERS, fruit and vegetables",
+ "N": 1,
+ "rows": [
+  {
+   "item": "t50",
+   "n": 1,
+   "reuse": false,
+   "rec": false,
+   "label": "",
+   "uses": 1
+  },
+  {
+   "item": "t15",
+   "n": 1,
+   "reuse": false,
+   "rec": false,
+   "label": "",
+   "uses": 1
+  },
+  {
+   "item": "tip1000",
+   "n": 2,
+   "reuse": false,
+   "rec": false,
+   "label": "",
+   "uses": 1
+  },
+  {
+   "item": "syr2",
+   "n": 1,
+   "reuse": false,
+   "rec": false,
+   "label": "",
+   "uses": 1
+  },
+  {
+   "item": "sf25",
+   "n": 1,
+   "reuse": false,
+   "rec": false,
+   "label": "",
+   "uses": 1,
+   "poly": "MULTI"
+  }
+ ],
+ "q": {
+  "c6": "5",
+  "c7": "2.5",
+  "c8": [],
+  "c9": [
+   "nylon",
+   "polar",
+   "kit"
+  ],
+  "c10": "5"
+ }
+}

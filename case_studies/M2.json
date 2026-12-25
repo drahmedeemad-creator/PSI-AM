@@ -1,0 +1,68 @@
+{
+ "name": "M2 – SPE, seawater",
+ "N": 1,
+ "rows": [
+  {
+   "item": "spe3",
+   "n": 1,
+   "reuse": false,
+   "rec": false,
+   "label": "",
+   "uses": 1
+  },
+  {
+   "item": "tip10",
+   "n": 2,
+   "reuse": false,
+   "rec": false,
+   "label": "",
+   "uses": 1
+  },
+  {
+   "item": "tip1000",
+   "n": 6,
+   "reuse": false,
+   "rec": false,
+   "label": "",
+   "uses": 1
+  },
+  {
+   "item": "syr2",
+   "n": 1,
+   "reuse": false,
+   "rec": false,
+   "label": "",
+   "uses": 1
+  },
+  {
+   "item": "sf25",
+   "n": 1,
+   "reuse": false,
+   "rec": false,
+   "label": "",
+   "uses": 1,
+   "poly": "MULTI"
+  },
+  {
+   "item": "other",
+   "n": 3,
+   "reuse": false,
+   "rec": false,
+   "label": "Glass bottle, container and tube",
+   "uses": 1,
+   "poly": "GLASS",
+   "src": "w",
+   "mass": 0
+  }
+ ],
+ "q": {
+  "c6": "5",
+  "c7": "2.5",
+  "c8": [],
+  "c9": [
+   "oth",
+   "polar"
+  ],
+  "c10": "5"
+ }
+}

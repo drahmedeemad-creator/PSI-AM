@@ -1,0 +1,49 @@
+{
+ "name": "M8 – Monolithic pipette-tip µSPE, urine",
+ "N": 1,
+ "rows": [
+  {
+   "item": "tip200",
+   "n": 1,
+   "reuse": false,
+   "rec": false,
+   "label": "",
+   "uses": 10
+  },
+  {
+   "item": "mct",
+   "n": 1,
+   "reuse": false,
+   "rec": false,
+   "label": "",
+   "uses": 1
+  },
+  {
+   "item": "syr1",
+   "n": 1,
+   "reuse": false,
+   "rec": false,
+   "label": "",
+   "uses": 1
+  },
+  {
+   "item": "sf25",
+   "n": 1,
+   "reuse": false,
+   "rec": false,
+   "label": "",
+   "uses": 1,
+   "poly": "MULTI"
+  }
+ ],
+ "q": {
+  "c6": "5",
+  "c7": "2.5",
+  "c8": [],
+  "c9": [
+   "nylon",
+   "polar"
+  ],
+  "c10": "5"
+ }
+}

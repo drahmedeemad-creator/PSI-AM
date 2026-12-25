@@ -1,0 +1,73 @@
+{
+ "name": "M3 – Protein precipitation, plasma",
+ "N": 1,
+ "rows": [
+  {
+   "item": "mct",
+   "n": 1,
+   "reuse": false,
+   "rec": false,
+   "label": "",
+   "uses": 1
+  },
+  {
+   "item": "mct2",
+   "n": 1,
+   "reuse": false,
+   "rec": false,
+   "label": "",
+   "uses": 1
+  },
+  {
+   "item": "tip200",
+   "n": 3,
+   "reuse": false,
+   "rec": false,
+   "label": "",
+   "uses": 1
+  },
+  {
+   "item": "tip1000",
+   "n": 2,
+   "reuse": false,
+   "rec": false,
+   "label": "",
+   "uses": 1
+  },
+  {
+   "item": "tip1250",
+   "n": 1,
+   "reuse": false,
+   "rec": false,
+   "label": "",
+   "uses": 1
+  },
+  {
+   "item": "syr1",
+   "n": 1,
+   "reuse": false,
+   "rec": false,
+   "label": "",
+   "uses": 1
+  },
+  {
+   "item": "sf25",
+   "n": 1,
+   "reuse": false,
+   "rec": false,
+   "label": "",
+   "uses": 1,
+   "poly": "MULTI"
+  }
+ ],
+ "q": {
+  "c6": "0",
+  "c7": "2.5",
+  "c8": [],
+  "c9": [
+   "oth",
+   "polar"
+  ],
+  "c10": "5"
+ }
+}

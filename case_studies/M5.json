@@ -1,0 +1,40 @@
+{
+ "name": "M5 – Spectrofluorimetry, plasma",
+ "N": 1,
+ "rows": [
+  {
+   "item": "tip1000",
+   "n": 2,
+   "reuse": false,
+   "rec": false,
+   "label": "",
+   "uses": 1
+  },
+  {
+   "item": "tip1250",
+   "n": 1,
+   "reuse": false,
+   "rec": false,
+   "label": "",
+   "uses": 1
+  },
+  {
+   "item": "other",
+   "n": 2,
+   "reuse": false,
+   "rec": false,
+   "label": "Glass volumetric flask and quartz cell",
+   "uses": 1,
+   "poly": "GLASS",
+   "src": "w",
+   "mass": 0
+  }
+ ],
+ "q": {
+  "c6": "0",
+  "c7": "2.5",
+  "c8": [],
+  "c9": [],
+  "c10": "5"
+ }
+}

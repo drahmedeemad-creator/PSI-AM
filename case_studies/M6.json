@@ -1,0 +1,42 @@
+{
+ "name": "M6 – 96-well phospholipid removal, plasma",
+ "N": 1,
+ "rows": [
+  {
+   "item": "other",
+   "n": 0.010416666666666666,
+   "reuse": false,
+   "rec": false,
+   "label": "96-well phospholipid-removal plate, ÷96 (deep-well mass used as proxy)",
+   "uses": 1,
+   "poly": "PP",
+   "src": "w",
+   "mass": 84.8
+  },
+  {
+   "item": "dw96",
+   "n": 0.010416666666666666,
+   "reuse": false,
+   "rec": false,
+   "label": "",
+   "uses": 1
+  },
+  {
+   "item": "tip200",
+   "n": 2,
+   "reuse": false,
+   "rec": false,
+   "label": "",
+   "uses": 1
+  }
+ ],
+ "q": {
+  "c6": "0",
+  "c7": "2.5",
+  "c8": [],
+  "c9": [
+   "polar"
+  ],
+  "c10": "5"
+ }
+}

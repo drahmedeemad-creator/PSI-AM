@@ -1,0 +1,60 @@
+{
+ "name": "M7 – Dried blood spots + 96-well SPE",
+ "N": 1,
+ "rows": [
+  {
+   "item": "mct2",
+   "n": 6,
+   "reuse": false,
+   "rec": false,
+   "label": "",
+   "uses": 1
+  },
+  {
+   "item": "tip200",
+   "n": 12,
+   "reuse": false,
+   "rec": false,
+   "label": "",
+   "uses": 1
+  },
+  {
+   "item": "tip1000",
+   "n": 24,
+   "reuse": false,
+   "rec": false,
+   "label": "",
+   "uses": 1
+  },
+  {
+   "item": "other",
+   "n": 0.0625,
+   "reuse": false,
+   "rec": false,
+   "label": "96-well SPE plate, ÷96 (deep-well mass used as proxy)",
+   "uses": 1,
+   "poly": "PP",
+   "src": "w",
+   "mass": 84.8
+  },
+  {
+   "item": "dw96",
+   "n": 0.0625,
+   "reuse": false,
+   "rec": false,
+   "label": "",
+   "uses": 1
+  }
+ ],
+ "q": {
+  "c6": "0",
+  "c7": "2.5",
+  "c8": [
+   "sonic"
+  ],
+  "c9": [
+   "polar"
+  ],
+  "c10": "5"
+ }
+}

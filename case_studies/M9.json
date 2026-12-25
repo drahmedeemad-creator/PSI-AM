@@ -1,0 +1,50 @@
+{
+ "name": "M9 – In-syringe µSPE, recycled PS",
+ "N": 1,
+ "rows": [
+  {
+   "item": "syr5",
+   "n": 1,
+   "reuse": false,
+   "rec": false,
+   "label": "",
+   "uses": 1
+  },
+  {
+   "item": "tip1250",
+   "n": 1,
+   "reuse": false,
+   "rec": false,
+   "label": "",
+   "uses": 1
+  },
+  {
+   "item": "tip1000",
+   "n": 1,
+   "reuse": false,
+   "rec": false,
+   "label": "",
+   "uses": 1
+  },
+  {
+   "item": "other",
+   "n": 1,
+   "reuse": false,
+   "rec": true,
+   "label": "Recycled polystyrene microbeads (sorbent, estimated)",
+   "uses": 1,
+   "poly": "PS",
+   "src": "w",
+   "mass": 0.05
+  }
+ ],
+ "q": {
+  "c6": "5",
+  "c7": "2.5",
+  "c8": [],
+  "c9": [
+   "polar"
+  ],
+  "c10": "5"
+ }
+}

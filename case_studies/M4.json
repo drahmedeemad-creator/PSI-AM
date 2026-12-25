@@ -1,0 +1,58 @@
+{
+ "name": "M4 – DLLME, wastewater",
+ "N": 1,
+ "rows": [
+  {
+   "item": "t15",
+   "n": 2,
+   "reuse": false,
+   "rec": false,
+   "label": "",
+   "uses": 1
+  },
+  {
+   "item": "mct2",
+   "n": 1,
+   "reuse": false,
+   "rec": false,
+   "label": "",
+   "uses": 1
+  },
+  {
+   "item": "tip1250",
+   "n": 4,
+   "reuse": false,
+   "rec": false,
+   "label": "",
+   "uses": 1
+  },
+  {
+   "item": "tip200",
+   "n": 4,
+   "reuse": false,
+   "rec": false,
+   "label": "",
+   "uses": 1
+  },
+  {
+   "item": "tip1000",
+   "n": 2,
+   "reuse": false,
+   "rec": false,
+   "label": "",
+   "uses": 1
+  }
+ ],
+ "q": {
+  "c6": "2.5",
+  "c7": "2.5",
+  "c8": [
+   "sonic"
+  ],
+  "c9": [
+   "apolar",
+   "polar"
+  ],
+  "c10": "5"
+ }
+}

@@ -1,0 +1,60 @@
+{
+ "name": "M10 – HPLC assay, tablets",
+ "N": 1,
+ "rows": [
+  {
+   "item": "wbm",
+   "n": 1,
+   "reuse": false,
+   "rec": false,
+   "label": "",
+   "uses": 1
+  },
+  {
+   "item": "tip1000",
+   "n": 1,
+   "reuse": false,
+   "rec": false,
+   "label": "",
+   "uses": 1
+  },
+  {
+   "item": "syr5",
+   "n": 1,
+   "reuse": false,
+   "rec": false,
+   "label": "",
+   "uses": 1
+  },
+  {
+   "item": "sf25",
+   "n": 1,
+   "reuse": false,
+   "rec": false,
+   "label": "",
+   "uses": 1,
+   "poly": "MULTI"
+  },
+  {
+   "item": "other",
+   "n": 2,
+   "reuse": false,
+   "rec": false,
+   "label": "Glass volumetric flasks (100 mL and 10 mL)",
+   "uses": 1,
+   "poly": "GLASS",
+   "src": "w",
+   "mass": 0
+  }
+ ],
+ "q": {
+  "c6": "5",
+  "c7": "2.5",
+  "c8": [],
+  "c9": [
+   "nylon",
+   "polar"
+  ],
+  "c10": "5"
+ }
+}
