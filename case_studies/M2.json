@@ -19,8 +19,24 @@
    "uses": 1
   },
   {
-   "item": "tip1000",
+   "item": "tip200",
+   "n": 1,
+   "reuse": false,
+   "rec": false,
+   "label": "",
+   "uses": 1
+  },
+  {
+   "item": "tip1250",
    "n": 6,
+   "reuse": false,
+   "rec": false,
+   "label": "",
+   "uses": 1
+  },
+  {
+   "item": "tip1000",
+   "n": 1,
    "reuse": false,
    "rec": false,
    "label": "",

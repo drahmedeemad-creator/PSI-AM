@@ -12,7 +12,15 @@
   },
   {
    "item": "tip200",
-   "n": 12,
+   "n": 9,
+   "reuse": false,
+   "rec": false,
+   "label": "",
+   "uses": 1
+  },
+  {
+   "item": "tip300",
+   "n": 6,
    "reuse": false,
    "rec": false,
    "label": "",
@@ -20,11 +28,22 @@
   },
   {
    "item": "tip1000",
-   "n": 24,
+   "n": 36,
    "reuse": false,
    "rec": false,
    "label": "",
    "uses": 1
+  },
+  {
+   "item": "other",
+   "n": 6,
+   "reuse": false,
+   "rec": false,
+   "label": "Nylon 0.2 µm filter vial (2 mL screw-cap tube mass, 1.6 g, used as proxy)",
+   "uses": 1,
+   "poly": "MULTI",
+   "src": "w",
+   "mass": 1.6
   },
   {
    "item": "other",
@@ -53,6 +72,7 @@
    "sonic"
   ],
   "c9": [
+   "nylon",
    "polar"
   ],
   "c10": "5"

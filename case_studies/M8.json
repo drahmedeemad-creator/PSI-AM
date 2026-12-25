@@ -3,12 +3,28 @@
  "N": 1,
  "rows": [
   {
-   "item": "tip200",
+   "item": "tip1000",
    "n": 1,
    "reuse": false,
    "rec": false,
    "label": "",
-   "uses": 10
+   "uses": 9
+  },
+  {
+   "item": "tip1000",
+   "n": 2,
+   "reuse": false,
+   "rec": false,
+   "label": "",
+   "uses": 1
+  },
+  {
+   "item": "mct2",
+   "n": 1,
+   "reuse": false,
+   "rec": false,
+   "label": "",
+   "uses": 1
   },
   {
    "item": "mct",

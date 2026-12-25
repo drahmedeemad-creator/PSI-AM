@@ -31,11 +31,11 @@
    "n": 1,
    "reuse": false,
    "rec": true,
-   "label": "Recycled polystyrene microbeads (sorbent, estimated)",
+   "label": "Recycled polystyrene microbeads (sorbent, 250 µL of 2.5% solution, about 6 mg)",
    "uses": 1,
    "poly": "PS",
    "src": "w",
-   "mass": 0.05
+   "mass": 0.006
   }
  ],
  "q": {

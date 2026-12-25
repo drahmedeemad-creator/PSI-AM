@@ -23,7 +23,15 @@
   },
   {
    "item": "tip200",
-   "n": 2,
+   "n": 1,
+   "reuse": false,
+   "rec": false,
+   "label": "",
+   "uses": 1
+  },
+  {
+   "item": "tip300",
+   "n": 1,
    "reuse": false,
    "rec": false,
    "label": "",
