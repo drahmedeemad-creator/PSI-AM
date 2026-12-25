@@ -23,9 +23,15 @@ The tool is a single HTML file (`index.html`). It runs entirely in the browser a
 
 ## Contents
 
-- `index.html` – the PSI-AM tool (version 1.1)
+- `index.html` – the PSI-AM tool (version 1.2)
 - `reference_masses.csv` – the 37 reference masses with polymer and source
 - `case_studies/` – PSI-AM answer files for the ten published methods assessed in the accompanying article (load them with "Load answers")
+
+## Version history
+
+- 1.2 – case-study answer files corrected after a second check against the source papers; scoring unchanged.
+- 1.1 – renamed from PAPI to PSI-AM; dimension subscores added; scoring unchanged.
+- 1.0 – first release as PAPI (Pink Analytical Plastic Index).
 
 ## Author
 
